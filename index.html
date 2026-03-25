@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Math Quest | Grade 3 Mastery | Numbers to 1000, Place Value, Rounding, Addition & Subtraction</title>
+    <!-- Font Awesome 6 (icons only, no emojis) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: clean, friendly sans-serif -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- html2pdf for PDF reports -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 1.8rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* main container */
+        .quest-arena {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* header with pure icons */
+        .hero-panel {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.2rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,215,150,0.5);
+        }
+
+        .title-section {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .title-section i {
+            font-size: 2.2rem;
+            color: #f39c12;
+            filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.1));
+        }
+
+        .title-section h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3c72, #2b4f8c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .title-section p {
+            font-size: 0.85rem;
+            color: #4a627a;
+            font-weight: 500;
+        }
+
+        .stats-dashboard {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .stat-chip {
+            background: #2c3e50;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .stat-chip i {
+            font-size: 1.1rem;
+            color: #f1c40f;
+        }
+
+        .pdf-button {
+            background: #27ae60;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: inherit;
+        }
+
+        .pdf-button:hover {
+            background: #2ecc71;
+            transform: scale(1.02);
+        }
+
+        /* grid cards */
+        .topics-battlefield {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .math-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,200,0.3);
+        }
+
+        .math-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 38px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-header {
+            background: linear-gradient(98deg, #2b5876, #1e3c72);
+            padding: 1rem 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 3px solid #ffb347;
+        }
+
+        .card-header i {
+            font-size: 2rem;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .progress-bar-container {
+            background: rgba(255,255,255,0.25);
+            border-radius: 20px;
+            height: 8px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .topic-progress {
+            background: #ffb347;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            background: #fefef7;
+        }
+
+        .question-panel {
+            background: #f8fafc;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .options-flex {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 12px;
+            margin: 1rem 0;
+        }
+
+        .opt-btn {
+            background: #edf2f7;
+            border: 2px solid #cbd5e1;
+            padding: 10px 8px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .opt-btn i {
+            font-size: 0.9rem;
+            color: #4b6b8f;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            background: #cbdff2;
+            transform: scale(0.97);
+            border-color: #2b6e9f;
+        }
+
+        .opt-correct {
+            background: #2ecc71;
+            border-color: #27ae60;
+            color: white;
+        }
+        .opt-correct i {
+            color: white;
+        }
+
+        .opt-wrong {
+            background: #e74c3c;
+            border-color: #c0392b;
+            color: white;
+        }
+        .opt-wrong i {
+            color: white;
+        }
+
+        .feedback-area {
+            padding: 10px 14px;
+            border-radius: 60px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .feedback-correct {
+            background: #d5f5e3;
+            color: #1e6f3f;
+            border-left: 5px solid #2ecc71;
+        }
+
+        .feedback-wrong {
+            background: #fadbd7;
+            color: #b03a2e;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .next-action {
+            background: linear-gradient(95deg, #2b5876, #1e3c72);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 60px;
+            font-weight: 800;
+            width: 100%;
+            margin-top: 14px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.1s linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .next-action:active {
+            transform: scale(0.98);
+        }
+
+        .completed-stamp {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 1rem;
+            border-radius: 1.2rem;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .completed-stamp i {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .motivation-footer {
+            background: rgba(0,0,0,0.4);
+            border-radius: 2rem;
+            padding: 1rem;
+            text-align: center;
+            color: #ffecb3;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* floating particle (confetti style) */
+        .floating-icon {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.2rem;
+            z-index: 2000;
+            animation: floatUp 0.9s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-70px) scale(1.2); }
+        }
+
+        canvas#confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1500;
+        }
+
+        @media (max-width: 700px) {
+            .question-text { font-size: 1.1rem; }
+            .hero-panel { flex-direction: column; gap: 15px; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confettiCanvas"></canvas>
+    <div class="quest-arena">
+        <div class="hero-panel">
+            <div class="title-section">
+                <i class="fas fa-dragon"></i>
+                <div>
+                    <h1>Math Master: Grade 3 Legend</h1>
+                    <p><i class="fas fa-chart-line"></i> Numbers to 1000 · Place Value · Rounding · Addition & Subtraction</p>
+                </div>
+            </div>
+            <div class="stats-dashboard">
+                <div class="stat-chip"><i class="fas fa-star"></i> <span id="globalScoreSpan">0</span>/<span id="totalQuestionsSpan">0</span></div>
+                <div class="stat-chip"><i class="fas fa-trophy"></i> <span id="topicsMasteredSpan">0</span>/4 Topics</div>
+                <button class="pdf-button" id="exportPdfBtn"><i class="fas fa-file-pdf"></i> PDF Report</button>
+            </div>
+        </div>
+
+        <div class="topics-battlefield" id="topicsGrid"></div>
+
+        <div class="motivation-footer">
+            <i class="fas fa-brain"></i> Every correct answer gives you +1 point. Complete all 40 questions to become a Math Legend!
+            <i class="fas fa-crown"></i>
+        </div>
+    </div>
+
+    <script>
+        // ----------------------------------------------
+        //  ENHANCED QUESTION BANK: 10 questions per topic = 40 total
+        // ----------------------------------------------
+        const MATH_BANK = {
+            placevalue: {
+                name: "Place Value",
+                icon: "fas fa-digging",
+                color: "#3498db",
+                questions: [
+                    { text: "What is the value of the digit 7 in 473?", options: ["70", "700", "7", "7000"], correct: "70", hint: "Tens place → 70" },
+                    { text: "In 825, which digit is in the hundreds place?", options: ["2", "8", "5", "0"], correct: "8", hint: "Hundreds: first digit" },
+                    { text: "Write: 6 hundreds + 3 tens + 9 ones", options: ["639", "693", "369", "963"], correct: "639", hint: "600+30+9=639" },
+                    { text: "Expanded form of 507", options: ["500+7", "500+70+7", "500+0+7", "50+7"], correct: "500+0+7", hint: "Zero tens" },
+                    { text: "Number with 4 hundreds, 2 tens, 5 ones", options: ["425", "452", "245", "524"], correct: "425", hint: "400+20+5=425" },
+                    { text: "Place value of digit 3 in 936", options: ["3", "30", "300", "3 ones"], correct: "30", hint: "3 in tens → 30" },
+                    { text: "Expanded form of 852", options: ["800+50+2", "800+5+2", "800+50+20", "85+2"], correct: "800+50+2", hint: "8 hundreds,5 tens,2 ones" },
+                    { text: "9 hundreds + 0 tens + 4 ones = ?", options: ["904", "940", "94", "9004"], correct: "904", hint: "900+4=904" },
+                    { text: "Ones digit in 607", options: ["6", "0", "7", "60"], correct: "7", hint: "Last digit is ones" },
+                    { text: "How many tens in 380?", options: ["3", "8", "38", "80"], correct: "8", hint: "Tens digit is 8" }
+                ]
+            },
+            rounding: {
+                name: "Rounding",
+                icon: "fas fa-arrows-spin",
+                color: "#e67e22",
+                questions: [
+                    { text: "Round 78 to nearest ten", options: ["70", "80", "75", "100"], correct: "80", hint: "78 → 80" },
+                    { text: "Round 342 to nearest hundred", options: ["300", "350", "400", "340"], correct: "300", hint: "342 < 350 → 300" },
+                    { text: "Round 555 to nearest ten", options: ["550", "560", "500", "600"], correct: "560", hint: "Halfway up → 560" },
+                    { text: "Round 287 to nearest hundred", options: ["200", "300", "280", "290"], correct: "300", hint: "287 ≥ 250 → 300" },
+                    { text: "Round 916 to nearest ten", options: ["900", "920", "910", "1000"], correct: "920", hint: "916 → 920" },
+                    { text: "Round 44 to nearest ten", options: ["40", "50", "45", "44"], correct: "40", hint: "44 < 45 → 40" },
+                    { text: "Round 149 to nearest hundred", options: ["100", "150", "200", "140"], correct: "100", hint: "149 < 150 → 100" },
+                    { text: "Round 673 to nearest ten", options: ["670", "680", "700", "660"], correct: "670", hint: "673 → 670" },
+                    { text: "Round 825 to nearest hundred", options: ["800", "900", "850", "820"], correct: "800", hint: "825 < 850 → 800" },
+                    { text: "234 pages ≈ nearest ten", options: ["200", "230", "240", "300"], correct: "230", hint: "234 rounds to 230" }
+                ]
+            },
+            addition: {
+                name: "Addition",
+                icon: "fas fa-plus-circle",
+                color: "#2ecc71",
+                questions: [
+                    { text: "345 + 278 = ?", options: ["613", "623", "523", "723"], correct: "623", hint: "Carry: 623" },
+                    { text: "529 + 361 = ?", options: ["880", "890", "790", "900"], correct: "890", hint: "890" },
+                    { text: "475 + 199 = ?", options: ["674", "664", "574", "684"], correct: "674", hint: "475+200=675-1=674" },
+                    { text: "128 + 235 + 107 = ?", options: ["470", "460", "480", "450"], correct: "470", hint: "363+107=470" },
+                    { text: "478 + 389 = ?", options: ["867", "877", "857", "887"], correct: "867", hint: "867" },
+                    { text: "654 + 289 = ?", options: ["943", "933", "953", "943"], correct: "943", hint: "943" },
+                    { text: "456 + 378 = ?", options: ["834", "824", "844", "834"], correct: "834", hint: "834" },
+                    { text: "502 + 399 = ?", options: ["901", "891", "911", "801"], correct: "901", hint: "502+400=902-1=901" },
+                    { text: "567 + 333 = ?", options: ["900", "890", "910", "900"], correct: "900", hint: "900" },
+                    { text: "729 + 186 = ?", options: ["915", "905", "925", "915"], correct: "915", hint: "915" }
+                ]
+            },
+            subtraction: {
+                name: "Subtraction",
+                icon: "fas fa-minus-circle",
+                color: "#e74c3c",
+                questions: [
+                    { text: "652 - 278 = ?", options: ["374", "384", "364", "474"], correct: "374", hint: "374" },
+                    { text: "800 - 245 = ?", options: ["555", "565", "545", "655"], correct: "555", hint: "555" },
+                    { text: "924 - 518 = ?", options: ["406", "416", "396", "506"], correct: "406", hint: "406" },
+                    { text: "735 - 489 = ?", options: ["246", "256", "346", "146"], correct: "246", hint: "246" },
+                    { text: "912 - 625 = ?", options: ["287", "297", "387", "277"], correct: "287", hint: "287" },
+                    { text: "500 - 278 = ?", options: ["222", "232", "322", "222"], correct: "222", hint: "222" },
+                    { text: "843 - 567 = ?", options: ["276", "286", "266", "276"], correct: "276", hint: "276" },
+                    { text: "1000 - 456 = ?", options: ["544", "554", "444", "544"], correct: "544", hint: "544" },
+                    { text: "678 - 399 = ?", options: ["279", "289", "269", "279"], correct: "279", hint: "279" },
+                    { text: "901 - 567 = ?", options: ["334", "344", "324", "334"], correct: "334", hint: "334" }
+                ]
+            }
+        };
+
+        // global state
+        let topicsData = {};
+        let globalTotalQuestions = 0;
+
+        // helper: confetti effect (canvas)
+        function triggerConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let particles = [];
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 6 + 3,
+                    speedY: Math.random() * 5 + 3,
+                    speedX: (Math.random() - 0.5) * 3,
+                    color: `hsl(${Math.random() * 360}, 70%, 55%)`
+                });
+            }
+            let anim;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+                for (let p of particles) {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    if (p.y < canvas.height) active = true;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                }
+                if (active) anim = requestAnimationFrame(draw);
+                else cancelAnimationFrame(anim);
+            }
+            draw();
+            setTimeout(() => {
+                if (anim) cancelAnimationFrame(anim);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }, 1500);
+        }
+
+        // floating icon (particle)
+        function showFloatingIcon(x, y, iconClass) {
+            const div = document.createElement('div');
+            div.className = 'floating-icon';
+            div.innerHTML = `<i class="${iconClass}"></i>`;
+            div.style.left = x + 'px';
+            div.style.top = y + 'px';
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 900);
+        }
+
+        // update global stats
+        function refreshGlobalStats() {
+            let totalEarned = 0;
+            let topicsCompleted = 0;
+            for (let t of ['placevalue', 'rounding', 'addition', 'subtraction']) {
+                const state = topicsData[t];
+                const correct = state.answers.filter(a => a.correct).length;
+                totalEarned += correct;
+                if (correct === state.answers.length) topicsCompleted++;
+            }
+            document.getElementById('globalScoreSpan').innerText = totalEarned;
+            document.getElementById('topicsMasteredSpan').innerText = topicsCompleted;
+            return { totalEarned, topicsCompleted };
+        }
+
+        // handle answer
+        function handleAnswer(topicId, optValue, btnElement, event) {
+            const state = topicsData[topicId];
+            const current = state.answers[state.currentIdx];
+            if (current.answered) return;
+            const isCorrect = (optValue === current.q.correct);
+            current.answered = true;
+            current.correct = isCorrect;
+            current.selected = optValue;
+            
+            if (isCorrect) {
+                const rect = btnElement.getBoundingClientRect();
+                showFloatingIcon(rect.left + rect.width/2, rect.top, 'fas fa-star');
+                refreshGlobalStats();
+                // check if topic just completed
+                const newCorrect = state.answers.filter(a => a.correct).length;
+                if (newCorrect === state.answers.length) {
+                    triggerConfetti();
+                }
+            } else {
+                const rect = btnElement.getBoundingClientRect();
+                showFloatingIcon(rect.left + rect.width/2, rect.top, 'fas fa-lightbulb');
+            }
+            renderSingleCard(topicId);
+            refreshGlobalStats();
+        }
+
+        function nextQuestion(topicId) {
+            const state = topicsData[topicId];
+            if (!state.answers[state.currentIdx].answered) return;
+            if (state.currentIdx + 1 < state.answers.length) {
+                state.currentIdx++;
+                renderSingleCard(topicId);
+            } else {
+                // if all answered, show completed but no further next
+                renderSingleCard(topicId);
+                refreshGlobalStats();
+            }
+        }
+
+        function renderSingleCard(topicId) {
+            const cardDiv = document.getElementById(`card-${topicId}`);
+            if (!cardDiv) return;
+            const topicMeta = MATH_BANK[topicId];
+            const state = topicsData[topicId];
+            const totalQ = state.answers.length;
+            const answeredCount = state.answers.filter(a => a.answered).length;
+            const progressPercent = (answeredCount / totalQ) * 100;
+            const isTopicComplete = state.answers.every(a => a.answered);
+            
+            if (isTopicComplete) {
+                const correctCount = state.answers.filter(a => a.correct).length;
+                cardDiv.innerHTML = `
+                    <div class="card-header" style="background: linear-gradient(98deg, ${topicMeta.color}, ${topicMeta.color}cc);">
+                        <i class="${topicMeta.icon}"></i>
+                        <h2>${topicMeta.name}</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="completed-stamp">
+                            <i class="fas fa-medal"></i>
+                            MASTERED! <br> Score: ${correctCount}/${totalQ}
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            const current = state.answers[state.currentIdx];
+            const qData = current.q;
+            // generate options with possible correct/wrong styling
+            let optionsHtml = '';
+            for (let opt of qData.options) {
+                let additionalClass = '';
+                let iconInside = '<i class="far fa-circle"></i>';
+                if (current.answered) {
+                    if (opt === qData.correct) {
+                        additionalClass = 'opt-correct';
+                        iconInside = '<i class="fas fa-check-circle"></i>';
+                    } else if (opt === current.selected && !current.correct) {
+                        additionalClass = 'opt-wrong';
+                        iconInside = '<i class="fas fa-times-circle"></i>';
+                    } else {
+                        iconInside = '<i class="fas fa-ban"></i>';
+                    }
+                } else {
+                    iconInside = '<i class="far fa-circle"></i>';
+                }
+                optionsHtml += `<button class="opt-btn ${additionalClass}" data-opt="${opt.replace(/"/g, '&quot;')}" ${current.answered ? 'disabled' : ''}>${iconInside} ${opt}</button>`;
+            }
+            
+            let feedbackHtml = '';
+            if (current.answered) {
+                const isAnsCorrect = current.correct;
+                feedbackHtml = `<div class="feedback-area ${isAnsCorrect ? 'feedback-correct' : 'feedback-wrong'}">
+                    <i class="${isAnsCorrect ? 'fas fa-check' : 'fas fa-exclamation-triangle'}"></i>
+                    ${isAnsCorrect ? 'Correct! +1 point' : `Wrong! Correct answer: ${qData.correct}. ${qData.hint}`}
+                </div>`;
+            } else {
+                feedbackHtml = `<div class="feedback-area" style="background:#eef2f9;"><i class="fas fa-lightbulb"></i> ${qData.hint}</div>`;
+            }
+            
+            const nextButton = current.answered ? `<button class="next-action" id="next-${topicId}"><i class="fas fa-arrow-right"></i> Next Question</button>` : '';
+            
+            cardDiv.innerHTML = `
+                <div class="card-header" style="background: linear-gradient(98deg, ${topicMeta.color}, ${topicMeta.color}cc);">
+                    <i class="${topicMeta.icon}"></i>
+                    <h2>${topicMeta.name}</h2>
+                </div>
+                <div class="card-body">
+                    <div class="progress-bar-container">
+                        <div class="topic-progress" style="width: ${progressPercent}%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin: 10px 0 12px 0; font-size:0.8rem; font-weight:600;">
+                        <span><i class="fas fa-star"></i> Score: ${state.answers.filter(a=>a.correct).length}</span>
+                        <span><i class="fas fa-question-circle"></i> ${state.currentIdx+1}/${totalQ}</span>
+                    </div>
+                    <div class="question-panel">
+                        <div class="question-text"><i class="fas fa-quote-left"></i> ${qData.text}</div>
+                        <div class="options-flex" id="options-${topicId}">
+                            ${optionsHtml}
+                        </div>
+                        ${feedbackHtml}
+                        ${nextButton}
+                    </div>
+                </div>
+            `;
+            
+            // attach listeners if not answered
+            if (!current.answered) {
+                const btns = cardDiv.querySelectorAll('.opt-btn');
+                btns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const selectedVal = btn.getAttribute('data-opt');
+                        handleAnswer(topicId, selectedVal, btn, e);
+                    });
+                });
+            }
+            const nextBtn = cardDiv.querySelector(`#next-${topicId}`);
+            if (nextBtn) nextBtn.addEventListener('click', () => nextQuestion(topicId));
+        }
+        
+        function buildAllCards() {
+            const grid = document.getElementById('topicsGrid');
+            grid.innerHTML = '';
+            for (let tid of ['placevalue', 'rounding', 'addition', 'subtraction']) {
+                const card = document.createElement('div');
+                card.className = 'math-card';
+                card.id = `card-${tid}`;
+                grid.appendChild(card);
+            }
+            // initialize state
+            for (let tid of ['placevalue', 'rounding', 'addition', 'subtraction']) {
+                const qList = MATH_BANK[tid].questions;
+                globalTotalQuestions += qList.length;
+                topicsData[tid] = {
+                    currentIdx: 0,
+                    answers: qList.map(q => ({
+                        q: q,
+                        answered: false,
+                        correct: false,
+                        selected: null
+                    }))
+                };
+            }
+            document.getElementById('totalQuestionsSpan').innerText = globalTotalQuestions;
+            for (let tid of ['placevalue', 'rounding', 'addition', 'subtraction']) {
+                renderSingleCard(tid);
+            }
+            refreshGlobalStats();
+        }
+        
+        // PDF export (icons friendly)
+        function exportPDFReport() {
+            const wrapper = document.createElement('div');
+            wrapper.style.background = 'white';
+            wrapper.style.padding = '24px';
+            wrapper.style.fontFamily = 'Inter, sans-serif';
+            wrapper.style.color = '#1f2937';
+            let dateStr = new Date().toLocaleString();
+            let totalEarn = parseInt(document.getElementById('globalScoreSpan').innerText);
+            wrapper.innerHTML = `
+                <div style="text-align:center; border-bottom:2px solid #2b5876; margin-bottom:20px;">
+                    <h1 style="color:#1e3c72;"><i class="fas fa-calculator"></i> Grade 3 Math Mastery Report</h1>
+                    <p><i class="fas fa-calendar-alt"></i> ${dateStr}</p>
+                    <p><strong>Total Score:</strong> ${totalEarn} / ${globalTotalQuestions}</p>
+                </div>
+                <h2><i class="fas fa-chart-pie"></i> Topic Breakdown</h2>
+            `;
+            for (let tid of ['placevalue', 'rounding', 'addition', 'subtraction']) {
+                const state = topicsData[tid];
+                const correct = state.answers.filter(a => a.correct).length;
+                const total = state.answers.length;
+                wrapper.innerHTML += `<p><i class="${MATH_BANK[tid].icon}"></i> <strong>${MATH_BANK[tid].name}:</strong> ${correct}/${total} correct</p>`;
+            }
+            wrapper.innerHTML += `<hr><p><i class="fas fa-rocket"></i> Keep practicing, Math Legend!</p>`;
+            html2pdf().set({ margin: 0.5, filename: 'Grade3_Math_Quest_Report.pdf', image: { type: 'jpeg', quality: 0.98 } }).from(wrapper).save();
+        }
+        
+        document.getElementById('exportPdfBtn').addEventListener('click', exportPDFReport);
+        buildAllCards();
+    </script>
+</body>
+</html>
