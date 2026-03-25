@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Math Quest | Grade 3 Mastery | Numbers to 1000, Place Value, Rounding, Addition & Subtraction</title>
+    <title>Math Quest | Grade 3 Mastery | 60 Questions | Numbers to 1000, Place Value, Rounding, Addition & Subtraction</title>
     <!-- Font Awesome 6 (icons only, no emojis) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Fonts: clean, friendly sans-serif -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <!-- html2pdf for PDF reports -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -24,13 +24,11 @@
             min-height: 100vh;
         }
 
-        /* main container */
         .quest-arena {
             max-width: 1500px;
             margin: 0 auto;
         }
 
-        /* header with pure icons */
         .hero-panel {
             background: rgba(255,255,255,0.95);
             backdrop-filter: blur(4px);
@@ -117,10 +115,9 @@
             transform: scale(1.02);
         }
 
-        /* grid cards */
         .topics-battlefield {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
             gap: 1.8rem;
             margin-bottom: 1.8rem;
         }
@@ -161,7 +158,7 @@
         }
 
         .progress-bar-container {
-            background: rgba(255,255,255,0.25);
+            background: rgba(0,0,0,0.1);
             border-radius: 20px;
             height: 8px;
             margin-top: 8px;
@@ -188,7 +185,7 @@
         }
 
         .question-text {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 700;
             color: #1e293b;
             text-align: center;
@@ -199,16 +196,16 @@
         .options-flex {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-            gap: 12px;
+            gap: 10px;
             margin: 1rem 0;
         }
 
         .opt-btn {
             background: #edf2f7;
             border: 2px solid #cbd5e1;
-            padding: 10px 8px;
+            padding: 10px 6px;
             border-radius: 60px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 700;
             font-family: inherit;
             cursor: pointer;
@@ -217,11 +214,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .opt-btn i {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: #4b6b8f;
         }
 
@@ -324,9 +321,9 @@
             justify-content: center;
             gap: 12px;
             backdrop-filter: blur(5px);
+            flex-wrap: wrap;
         }
 
-        /* floating particle (confetti style) */
         .floating-icon {
             position: fixed;
             pointer-events: none;
@@ -350,9 +347,10 @@
             z-index: 1500;
         }
 
-        @media (max-width: 700px) {
-            .question-text { font-size: 1.1rem; }
+        @media (max-width: 850px) {
+            .question-text { font-size: 1rem; }
             .hero-panel { flex-direction: column; gap: 15px; align-items: stretch; }
+            .options-flex { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -364,7 +362,7 @@
                 <i class="fas fa-dragon"></i>
                 <div>
                     <h1>Math Master: Grade 3 Legend</h1>
-                    <p><i class="fas fa-chart-line"></i> Numbers to 1000 · Place Value · Rounding · Addition & Subtraction</p>
+                    <p><i class="fas fa-chart-line"></i> Numbers to 1000 · Place Value · Rounding · Addition & Subtraction | 60 Questions Total</p>
                 </div>
             </div>
             <div class="stats-dashboard">
@@ -377,15 +375,13 @@
         <div class="topics-battlefield" id="topicsGrid"></div>
 
         <div class="motivation-footer">
-            <i class="fas fa-brain"></i> Every correct answer gives you +1 point. Complete all 40 questions to become a Math Legend!
+            <i class="fas fa-brain"></i> 15 questions per topic = 60 total challenges. Every correct answer = +1 point. Master all to become a Math Legend!
             <i class="fas fa-crown"></i>
         </div>
     </div>
 
     <script>
-        // ----------------------------------------------
-        //  ENHANCED QUESTION BANK: 10 questions per topic = 40 total
-        // ----------------------------------------------
+        // ======================= 15 QUESTIONS PER TOPIC = 60 TOTAL =======================
         const MATH_BANK = {
             placevalue: {
                 name: "Place Value",
@@ -401,7 +397,12 @@
                     { text: "Expanded form of 852", options: ["800+50+2", "800+5+2", "800+50+20", "85+2"], correct: "800+50+2", hint: "8 hundreds,5 tens,2 ones" },
                     { text: "9 hundreds + 0 tens + 4 ones = ?", options: ["904", "940", "94", "9004"], correct: "904", hint: "900+4=904" },
                     { text: "Ones digit in 607", options: ["6", "0", "7", "60"], correct: "7", hint: "Last digit is ones" },
-                    { text: "How many tens in 380?", options: ["3", "8", "38", "80"], correct: "8", hint: "Tens digit is 8" }
+                    { text: "How many tens in 380?", options: ["3", "8", "38", "80"], correct: "8", hint: "Tens digit is 8" },
+                    { text: "What is the value of the digit 9 in 592?", options: ["90", "9", "900", "9 tens"], correct: "90", hint: "9 is in tens place = 90" },
+                    { text: "Write 1000 in expanded form", options: ["1000+0+0+0", "1000", "1 thousand", "1000+0"], correct: "1000+0+0+0", hint: "1000 = 1 thousand, 0 hundreds, 0 tens, 0 ones" },
+                    { text: "Which digit is in the hundreds place of 1,234?", options: ["1", "2", "3", "4"], correct: "2", hint: "Thousands:1, Hundreds:2, Tens:3, Ones:4" },
+                    { text: "The number 456 has how many tens?", options: ["4", "5", "6", "45"], correct: "5", hint: "Tens digit is 5" },
+                    { text: "What is the value of 6 in 672?", options: ["6", "60", "600", "6000"], correct: "600", hint: "6 is in hundreds place → 600" }
                 ]
             },
             rounding: {
@@ -418,7 +419,12 @@
                     { text: "Round 149 to nearest hundred", options: ["100", "150", "200", "140"], correct: "100", hint: "149 < 150 → 100" },
                     { text: "Round 673 to nearest ten", options: ["670", "680", "700", "660"], correct: "670", hint: "673 → 670" },
                     { text: "Round 825 to nearest hundred", options: ["800", "900", "850", "820"], correct: "800", hint: "825 < 850 → 800" },
-                    { text: "234 pages ≈ nearest ten", options: ["200", "230", "240", "300"], correct: "230", hint: "234 rounds to 230" }
+                    { text: "234 pages ≈ nearest ten", options: ["200", "230", "240", "300"], correct: "230", hint: "234 rounds to 230" },
+                    { text: "Round 1,050 to nearest hundred", options: ["1000", "1100", "1050", "1200"], correct: "1100", hint: "1050 halfway → round up to 1100" },
+                    { text: "Round 2,499 to nearest thousand", options: ["2000", "2500", "3000", "2400"], correct: "2000", hint: "2,499 < 2,500 → 2000" },
+                    { text: "Round 88 to nearest ten", options: ["80", "90", "85", "100"], correct: "90", hint: "88 ≥ 85 → 90" },
+                    { text: "Round 3,701 to nearest thousand", options: ["3000", "4000", "3700", "3800"], correct: "4000", hint: "3,701 ≥ 3,500 → 4000" },
+                    { text: "Round 512 to nearest hundred", options: ["500", "600", "510", "520"], correct: "500", hint: "512 < 550 → 500" }
                 ]
             },
             addition: {
@@ -435,7 +441,12 @@
                     { text: "456 + 378 = ?", options: ["834", "824", "844", "834"], correct: "834", hint: "834" },
                     { text: "502 + 399 = ?", options: ["901", "891", "911", "801"], correct: "901", hint: "502+400=902-1=901" },
                     { text: "567 + 333 = ?", options: ["900", "890", "910", "900"], correct: "900", hint: "900" },
-                    { text: "729 + 186 = ?", options: ["915", "905", "925", "915"], correct: "915", hint: "915" }
+                    { text: "729 + 186 = ?", options: ["915", "905", "925", "915"], correct: "915", hint: "915" },
+                    { text: "248 + 579 = ?", options: ["827", "817", "837", "727"], correct: "827", hint: "248+579=827" },
+                    { text: "999 + 1 = ?", options: ["1000", "100", "999", "1001"], correct: "1000", hint: "999+1=1000" },
+                    { text: "365 + 487 = ?", options: ["852", "862", "842", "852"], correct: "852", hint: "365+487=852" },
+                    { text: "123 + 456 + 321 = ?", options: ["900", "890", "910", "800"], correct: "900", hint: "123+456=579, +321=900" },
+                    { text: "750 + 250 = ?", options: ["1000", "900", "1100", "950"], correct: "1000", hint: "750+250=1000" }
                 ]
             },
             subtraction: {
@@ -452,30 +463,33 @@
                     { text: "843 - 567 = ?", options: ["276", "286", "266", "276"], correct: "276", hint: "276" },
                     { text: "1000 - 456 = ?", options: ["544", "554", "444", "544"], correct: "544", hint: "544" },
                     { text: "678 - 399 = ?", options: ["279", "289", "269", "279"], correct: "279", hint: "279" },
-                    { text: "901 - 567 = ?", options: ["334", "344", "324", "334"], correct: "334", hint: "334" }
+                    { text: "901 - 567 = ?", options: ["334", "344", "324", "334"], correct: "334", hint: "334" },
+                    { text: "720 - 345 = ?", options: ["375", "385", "365", "375"], correct: "375", hint: "720-345=375" },
+                    { text: "1000 - 789 = ?", options: ["211", "221", "311", "211"], correct: "211", hint: "1000-789=211" },
+                    { text: "555 - 278 = ?", options: ["277", "287", "267", "277"], correct: "277", hint: "555-278=277" },
+                    { text: "900 - 444 = ?", options: ["456", "466", "446", "456"], correct: "456", hint: "900-444=456" },
+                    { text: "634 - 299 = ?", options: ["335", "345", "325", "335"], correct: "335", hint: "634-300=334+1=335" }
                 ]
             }
         };
 
-        // global state
         let topicsData = {};
         let globalTotalQuestions = 0;
 
-        // helper: confetti effect (canvas)
         function triggerConfetti() {
             const canvas = document.getElementById('confettiCanvas');
             const ctx = canvas.getContext('2d');
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
             let particles = [];
-            for (let i = 0; i < 120; i++) {
+            for (let i = 0; i < 140; i++) {
                 particles.push({
                     x: Math.random() * canvas.width,
                     y: Math.random() * canvas.height - canvas.height,
-                    size: Math.random() * 6 + 3,
+                    size: Math.random() * 7 + 3,
                     speedY: Math.random() * 5 + 3,
                     speedX: (Math.random() - 0.5) * 3,
-                    color: `hsl(${Math.random() * 360}, 70%, 55%)`
+                    color: `hsl(${Math.random() * 360}, 70%, 60%)`
                 });
             }
             let anim;
@@ -496,10 +510,9 @@
             setTimeout(() => {
                 if (anim) cancelAnimationFrame(anim);
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }, 1500);
+            }, 1600);
         }
 
-        // floating icon (particle)
         function showFloatingIcon(x, y, iconClass) {
             const div = document.createElement('div');
             div.className = 'floating-icon';
@@ -510,7 +523,6 @@
             setTimeout(() => div.remove(), 900);
         }
 
-        // update global stats
         function refreshGlobalStats() {
             let totalEarned = 0;
             let topicsCompleted = 0;
@@ -525,7 +537,6 @@
             return { totalEarned, topicsCompleted };
         }
 
-        // handle answer
         function handleAnswer(topicId, optValue, btnElement, event) {
             const state = topicsData[topicId];
             const current = state.answers[state.currentIdx];
@@ -539,7 +550,6 @@
                 const rect = btnElement.getBoundingClientRect();
                 showFloatingIcon(rect.left + rect.width/2, rect.top, 'fas fa-star');
                 refreshGlobalStats();
-                // check if topic just completed
                 const newCorrect = state.answers.filter(a => a.correct).length;
                 if (newCorrect === state.answers.length) {
                     triggerConfetti();
@@ -559,7 +569,6 @@
                 state.currentIdx++;
                 renderSingleCard(topicId);
             } else {
-                // if all answered, show completed but no further next
                 renderSingleCard(topicId);
                 refreshGlobalStats();
             }
@@ -595,7 +604,6 @@
             
             const current = state.answers[state.currentIdx];
             const qData = current.q;
-            // generate options with possible correct/wrong styling
             let optionsHtml = '';
             for (let opt of qData.options) {
                 let additionalClass = '';
@@ -621,7 +629,7 @@
                 const isAnsCorrect = current.correct;
                 feedbackHtml = `<div class="feedback-area ${isAnsCorrect ? 'feedback-correct' : 'feedback-wrong'}">
                     <i class="${isAnsCorrect ? 'fas fa-check' : 'fas fa-exclamation-triangle'}"></i>
-                    ${isAnsCorrect ? 'Correct! +1 point' : `Wrong! Correct answer: ${qData.correct}. ${qData.hint}`}
+                    ${isAnsCorrect ? 'Correct! +1 point' : `Wrong! Correct: ${qData.correct}. ${qData.hint}`}
                 </div>`;
             } else {
                 feedbackHtml = `<div class="feedback-area" style="background:#eef2f9;"><i class="fas fa-lightbulb"></i> ${qData.hint}</div>`;
@@ -653,7 +661,6 @@
                 </div>
             `;
             
-            // attach listeners if not answered
             if (!current.answered) {
                 const btns = cardDiv.querySelectorAll('.opt-btn');
                 btns.forEach(btn => {
@@ -676,7 +683,6 @@
                 card.id = `card-${tid}`;
                 grid.appendChild(card);
             }
-            // initialize state
             for (let tid of ['placevalue', 'rounding', 'addition', 'subtraction']) {
                 const qList = MATH_BANK[tid].questions;
                 globalTotalQuestions += qList.length;
@@ -697,7 +703,6 @@
             refreshGlobalStats();
         }
         
-        // PDF export (icons friendly)
         function exportPDFReport() {
             const wrapper = document.createElement('div');
             wrapper.style.background = 'white';
@@ -720,8 +725,8 @@
                 const total = state.answers.length;
                 wrapper.innerHTML += `<p><i class="${MATH_BANK[tid].icon}"></i> <strong>${MATH_BANK[tid].name}:</strong> ${correct}/${total} correct</p>`;
             }
-            wrapper.innerHTML += `<hr><p><i class="fas fa-rocket"></i> Keep practicing, Math Legend!</p>`;
-            html2pdf().set({ margin: 0.5, filename: 'Grade3_Math_Quest_Report.pdf', image: { type: 'jpeg', quality: 0.98 } }).from(wrapper).save();
+            wrapper.innerHTML += `<hr><p><i class="fas fa-rocket"></i> Keep practicing, Math Legend! You completed ${totalEarn} out of ${globalTotalQuestions} questions!</p>`;
+            html2pdf().set({ margin: 0.5, filename: 'Grade3_Math_60_Questions_Report.pdf', image: { type: 'jpeg', quality: 0.98 } }).from(wrapper).save();
         }
         
         document.getElementById('exportPdfBtn').addEventListener('click', exportPDFReport);
